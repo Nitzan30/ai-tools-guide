@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Guide 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 min-h-screen">
+    
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-3">AI Tools Guide 2025</h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-2">16 Essential Productivity Tools for Modern Workplace</p>
+            <p class="text-sm text-slate-500">Click any card for detailed information, sign-up steps, and tutorials</p>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+            <div class="flex flex-col lg:flex-row gap-4">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tools..."
+                    class="flex-1 px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <select
+                    id="categoryFilter"
+                    class="lg:w-72 px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                >
+                    <option value="All">All Categories</option>
+                    <option value="Video & Avatar">Video & Avatar</option>
+                    <option value="Data & Analytics">Data & Analytics</option>
+                    <option value="Research">Research</option>
+                    <option value="Presentations">Presentations</option>
+                    <option value="Design">Design</option>
+                    <option value="Writing">Writing</option>
+                    <option value="Audio">Audio</option>
+                    <option value="Diagrams">Diagrams</option>
+                    <option value="General AI">General AI</option>
+                </select>
+            </div>
+            <div id="resultCount" class="mt-4 text-sm text-slate-600 font-medium"></div>
+        </div>
+
+        <!-- Tools Grid -->
+        <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 overflow-y-auto" onclick="closeModal()">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div id="modalContent" class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl" onclick="event.stopPropagation()"></div>
+        </div>
+    </div>
+
+    <script>
+        const tools = [
+            {
+                name: "Runway",
+                category: "Video & Avatar",
+                purpose: "AI video generation & editing platform",
+                description: "All-in-one suite to create and edit videos, images, and audio with AI. Generate video clips from text prompts using Gen-2/Gen-4 models.",
+                benefits: ["Generate videos from text without filming", "Built-in editor with motion tracking", "Real-time team collaboration", "Multimodal toolkit in one app", "Quick prototype videos"],
+                freeTier: "Free with generation credits",
+                url: "https://runwayml.com",
+                signUp: "Click 'Sign Up' → Email or Google/Apple → Verify email → Access web app",
+                bestFor: "Marketing videos, product demos, social media, training content",
+                timeSave: "Dramatically speeds production - prototype in minutes vs days",
+                tutorial: "Runway Help Center + Runway Academy tutorials",
+                languages: "Multiple",
+                collab: "Yes"
+            },
+            {
+                name: "HeyGen",
+                category: "Video & Avatar",
+                purpose: "AI avatar video generator",
+                description: "Turn scripts into professional videos with AI avatars speaking your content. No filming required.",
+                benefits: ["Create talking-head videos without actors", "140+ languages and accents", "Custom avatar creation", "Simple interface for non-editors", "Add backgrounds and captions easily"],
+                freeTier: "60 seconds free video credit",
+                url: "https://heygen.com",
+                signUp: "Click 'Sign Up' → Email 6-digit code → Set password or use Google/Facebook",
+                bestFor: "HR onboarding, training, announcements, multilingual content",
+                timeSave: "Generate polished video in minutes vs hours of production",
+                tutorial: "HeyGen Academy 101 + YouTube intro series",
+                languages: "140+",
+                collab: "Individual"
+            },
+            {
+                name: "Google Looker Studio",
+                category: "Data & Analytics",
+                purpose: "Interactive dashboard & report builder",
+                description: "Cloud-based tool to turn data into visual reports. Connect multiple sources and create charts via drag-and-drop.",
+                benefits: ["Connect multiple data sources", "Real-time auto-updates", "Interactive filters for viewers", "Simultaneous multi-user editing", "Eliminates manual reporting"],
+                freeTier: "Completely free",
+                url: "https://lookerstudio.google.com",
+                signUp: "Sign in with Google account → Start immediately",
+                bestFor: "Business dashboards, KPI tracking, marketing reports, quarterly reviews",
+                timeSave: "Once set up, auto-updates eliminate weekly manual reporting",
+                tutorial: "Google Cloud 'Welcome to Looker Studio' docs + YouTube tutorials",
+                languages: "Multiple",
+                collab: "Yes"
+            },
+            {
+                name: "Julius AI",
+                category: "Data & Analytics",
+                purpose: "Conversational data analyst",
+                description: "Ask questions about your data in plain English. Upload Excel/CSV and get answers with auto-generated charts.",
+                benefits: ["No-code data insights", "Analysis in seconds vs hours", "Auto-generated visualizations", "Conversational follow-ups", "Private data"],
+                freeTier: "15 queries/month free",
+                url: "https://julius.ai",
+                signUp: "Click 'Try Julius' → Email or Google/GitHub → Verify → 15 free queries",
+                bestFor: "Quick insights, sales analysis, exploratory data without technical skills",
+                timeSave: "Seconds vs hours - democratizes analytics for non-technical staff",
+                tutorial: "'How to Use Julius AI' guide + Help Center Start Guide",
+                languages: "English",
+                collab: "Individual"
+            },
+            {
+                name: "Perplexity AI",
+                category: "Research",
+                purpose: "AI search with cited sources",
+                description: "AI chatbot + real-time web search. Returns concise answers with clickable source footnotes for verification.",
+                benefits: ["Every answer has cited sources", "Distills multiple sources quickly", "Contextual follow-up questions", "Current web information", "Academic focus mode"],
+                freeTier: "Unlimited free searches",
+                url: "https://www.perplexity.ai",
+                signUp: "Visit and start immediately (optional: create account for history)",
+                bestFor: "Research, fact-checking, competitive intelligence, recent events",
+                timeSave: "Instant synthesized answers vs sifting through Google results",
+                tutorial: "'Complete Beginner's Guide' + Help Center Practical Tips",
+                languages: "Multiple",
+                collab: "Individual"
+            },
+            {
+                name: "NotebookLM",
+                category: "Research",
+                purpose: "AI research assistant for documents",
+                description: "Upload up to 50 documents (PDFs, Google Docs, transcripts) and ask questions. AI provides grounded answers with citations.",
+                benefits: ["Upload 50 documents at once", "Answers cite exact passages", "Cross-reference multiple docs", "Create summaries, FAQs, outlines", "Private - not used for training"],
+                freeTier: "Free with Google account",
+                url: "https://notebooklm.google.com",
+                signUp: "Sign in with Google → Create notebook → Upload docs → Ask questions",
+                bestFor: "Long documents, research papers, policy docs, internal knowledge bases",
+                timeSave: "Get insights from 100-page documents in seconds vs hours of reading",
+                tutorial: "Google Blog '8 expert tips' + Help Center Getting Started",
+                languages: "Multiple",
+                collab: "Individual"
+            },
+            {
+                name: "Graphy",
+                category: "Data & Analytics",
+                purpose: "AI data visualization & storytelling",
+                description: "Turn raw data into beautiful charts with AI insights. Upload dataset and AI suggests chart types automatically.",
+                benefits: ["AI generates graphs in seconds", "Auto-generated insights explain trends", "Professional design without designer", "Combine charts into dashboards", "Team collaboration features"],
+                freeTier: "5 graphs free with watermark",
+                url: "https://graphy.app",
+                signUp: "Click 'Sign Up' → Email or Google → Verify → 5 free graphs",
+                bestFor: "Presentations, executive reports, data storytelling, quick visuals",
+                timeSave: "Minutes from data to story vs hours in Excel",
+                tutorial: "'Master Data Visualization' guide + in-app onboarding",
+                languages: "English",
+                collab: "Yes (Business plan)"
+            },
+            {
+                name: "Flourish",
+                category: "Data & Analytics",
+                purpose: "Interactive charts & data stories",
+                description: "Library of templates for interactive visuals. Create bar charts, 3D maps, animated bar races without coding.",
+                benefits: ["Interactive by default (hover, zoom, filter)", "Animated time-series charts", "Storyboarding for narratives", "Web-based and responsive", "Embed anywhere with auto-updates"],
+                freeTier: "Unlimited public visualizations",
+                url: "https://flourish.studio",
+                signUp: "Click 'Sign up' → Email or Google → Confirm → Create public viz",
+                bestFor: "Engaging presentations, animated charts, public data stories",
+                timeSave: "Advanced visuals in minutes without specialist skills",
+                tutorial: "Flourish Beginner Training Course + blog tutorials",
+                languages: "Multiple",
+                collab: "Individual (paid for teams)"
+            },
+            {
+                name: "Gamma AI",
+                category: "Presentations",
+                purpose: "AI presentation creator",
+                description: "Generate presentations, docs, or web pages from prompts. AI acts as designer + copywriter for slide decks.",
+                benefits: ["Full deck from short prompt in seconds", "Professional design with brand colors", "Interactive presentations (web-like)", "Real-time team collaboration", "AI rewrite and expand features"],
+                freeTier: "~400 credits (several decks)",
+                url: "https://gamma.app",
+                signUp: "Click 'Start free' → Email or Google/Microsoft → Verify → 400 credits",
+                bestFor: "Quick decks, pitches, project updates, proposals when time is tight",
+                timeSave: "80% of work done instantly - focus on message vs design",
+                tutorial: "Gamma Help Center 'AI Presentation Guide' + YouTube tutorials",
+                languages: "Multiple",
+                collab: "Yes"
+            },
+            {
+                name: "Canva Magic Studio",
+                category: "Design",
+                purpose: "AI design suite in Canva",
+                description: "AI tools for design, writing, and image editing. Magic Design, Magic Write, Magic Edit, Magic Translate all in one.",
+                benefits: ["Auto-generate graphics from prompts", "AI text generation for captions/copy", "Translate to 100+ languages instantly", "Convert formats (presentation to blog)", "Non-designers get pro results"],
+                freeTier: "Free Canva account (usage limits)",
+                url: "https://www.canva.com",
+                signUp: "Sign up for Canva → Magic Studio integrated throughout (✨ icon)",
+                bestFor: "Marketing materials, social media, multi-channel campaigns, global content",
+                timeSave: "Hours to minutes - automates design and content creation",
+                tutorial: "Canva blog 'Introducing Magic Studio' + Design School videos",
+                languages: "100+",
+                collab: "Yes"
+            },
+            {
+                name: "Rytr",
+                category: "Writing",
+                purpose: "AI writing assistant",
+                description: "40+ templates for writing tasks like emails, social posts, ads, job descriptions. Choose tone and generate drafts.",
+                benefits: ["40+ content templates", "20+ tone options", "AI editor (Improve, Expand, Shorten)", "Generate multiple variations", "30+ languages"],
+                freeTier: "10K characters/month",
+                url: "https://rytr.me",
+                signUp: "Click 'Start Ryting' → Email or Google/Facebook → 10K free chars/month",
+                bestFor: "Emails, ads, product descriptions, job posts, routine writing",
+                timeSave: "Eliminates writer's block - draft in seconds then personalize",
+                tutorial: "Rytr Help Center 'Getting Started' + YouTube '5 Minutes' tutorial",
+                languages: "30+",
+                collab: "Individual"
+            },
+            {
+                name: "ElevenLabs",
+                category: "Audio",
+                purpose: "AI voice generation",
+                description: "Generate realistic text-to-speech with lifelike voices. Features voice cloning to create custom voices from audio samples.",
+                benefits: ["Extremely realistic natural voices", "Voice cloning capability", "20+ languages and accents", "Emotional expression settings", "Update without re-recording"],
+                freeTier: "~5 min audio/month",
+                url: "https://elevenlabs.io",
+                signUp: "Click 'Sign Up' → Email or Google → Verify → ~10K free chars monthly",
+                bestFor: "Voiceovers, training, audiobooks, e-learning, accessibility, localized audio",
+                timeSave: "Fast iteration - edit script and regenerate vs studio re-recording",
+                tutorial: "'Beginner's Guide' by Concept Beans + Official docs",
+                languages: "20+",
+                collab: "Individual"
+            },
+            {
+                name: "Napkin AI",
+                category: "Diagrams",
+                purpose: "Text-to-diagram generator",
+                description: "Describe process in plain text and AI outputs formatted visual. Supports flowcharts, org charts, mind maps, timelines.",
+                benefits: ["Instant flowcharts from text", "No graphic skills needed", "Edit text to update diagram", "Multiple diagram types", "Export to PNG, SVG, PowerPoint, PDF"],
+                freeTier: "500 credits/week + 30-day trial",
+                url: "https://napkin.one",
+                signUp: "Click 'Sign up' → Email or Google → 6-digit code → 500 credits/week",
+                bestFor: "Process workflows, planning, brainstorming, org charts, meeting visuals",
+                timeSave: "Seconds for diagrams that take 15+ minutes manually",
+                tutorial: "Help Center 'Getting Started' + Medium article tutorials",
+                languages: "English",
+                collab: "Yes (especially paid)"
+            },
+            {
+                name: "ChatGPT",
+                category: "General AI",
+                purpose: "General conversational AI",
+                description: "Versatile AI for writing, coding, brainstorming, Q&A. Maintains conversational context for iterative refinement.",
+                benefits: ["Writing assistance (emails, reports, blogs)", "Coding help (write, debug, explain)", "Creative brainstorming", "Information retrieval", "Role-playing for training"],
+                freeTier: "GPT-3.5 unlimited",
+                url: "https://chat.openai.com",
+                signUp: "Click 'Sign up' → Email (verify + phone SMS) or Google/Microsoft → Start",
+                bestFor: "Universal text tasks, content creation, problem-solving, coding, translations",
+                timeSave: "Automates drafts, summarizes docs, instant answers",
+                tutorial: "OpenAI 'Prompt Engineering Best Practices' + Community prompts + FAQ",
+                languages: "100+",
+                collab: "Individual",
+                note: "Always verify factual accuracy"
+            },
+            {
+                name: "Claude AI",
+                category: "General AI",
+                purpose: "AI with long-document handling",
+                description: "100K token context (~75K words). Process entire books, contracts, lengthy reports in single query with thoughtful responses.",
+                benefits: ["Handle entire books in one input", "Excellent summarization", "Thoughtful explained reasoning", "Multi-document analysis", "Long conversation context"],
+                freeTier: "Generous free (resets every 8 hours)",
+                url: "https://claude.ai",
+                signUp: "Visit claude.ai → Sign up with email → Verify → Generous free tier",
+                bestFor: "Very long documents (contracts, reports), detailed summarization, complex queries",
+                timeSave: "Analyze 100-page documents in seconds - no length limits",
+                tutorial: "Anthropic 'Claude 2 FAQ and Tips' + Constitutional AI blogs",
+                languages: "Multiple (Japanese, German, Spanish)",
+                collab: "Individual"
+            },
+            {
+                name: "Google Gemini",
+                category: "General AI",
+                purpose: "Multimodal AI in Google ecosystem",
+                description: "Powers Bard and Workspace AI. Real-time web search with citations, image input, seamless Gmail/Docs integration.",
+                benefits: ["Real-time web search with sources", "Accepts images as input", "Integrated in Gmail, Docs, Sheets, Meet", "Chrome extension for summaries", "Large context window"],
+                freeTier: "Free via Bard",
+                url: "https://bard.google.com",
+                signUp: "Sign in with Google account → Use Bard immediately",
+                bestFor: "Current info queries, Google Workspace integration, image analysis, multi-step problems",
+                timeSave: "In-context AI assistance without switching tools",
+                tutorial: "Bard Help 'Get started' + Blog '10 tips' + Workspace Learning Center",
+                languages: "40+",
+                collab: "Workspace integration"
+            }
+        ];
+
+        const getCategoryStyle = (category) => {
+            const styles = {
+                'Video & Avatar': 'bg-purple-100 text-purple-700',
+                'Data & Analytics': 'bg-blue-100 text-blue-700',
+                'Research': 'bg-green-100 text-green-700',
+                'Presentations': 'bg-orange-100 text-orange-700',
+                'Design': 'bg-pink-100 text-pink-700',
+                'Writing': 'bg-yellow-100 text-yellow-700',
+                'Audio': 'bg-red-100 text-red-700',
+                'Diagrams': 'bg-indigo-100 text-indigo-700',
+                'General AI': 'bg-teal-100 text-teal-700'
+            };
+            return styles[category] || 'bg-gray-100 text-gray-700';
+        };
+
+        let filteredTools = [...tools];
+
+        function filterTools() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            
+            filteredTools = tools.filter(tool => {
+                const matchesSearch = 
+                    tool.name.toLowerCase().includes(searchTerm) ||
+                    tool.purpose.toLowerCase().includes(searchTerm) ||
+                    tool.description.toLowerCase().includes(searchTerm) ||
+                    tool.bestFor.toLowerCase().includes(searchTerm);
+                const matchesCategory = category === 'All' || tool.category === category;
+                return matchesSearch && matchesCategory;
+            });
+            
+            renderTools();
+        }
+
+        function renderTools() {
+            const grid = document.getElementById('toolsGrid');
+            const count = document.getElementById('resultCount');
+            
+            count.textContent = `Showing ${filteredTools.length} of ${tools.length} tools`;
+            
+            if (filteredTools.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-20 bg-white rounded-2xl shadow-md">
+                        <p class="text-slate-600 text-xl font-semibold mb-2">No tools found</p>
+                        <p class="text-slate-400 text-sm">Try a different search term or category filter</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = filteredTools.map((tool, idx) => `
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-6 cursor-pointer border-2 border-slate-100 hover:border-blue-400 transform hover:-translate-y-2"
+                     onclick="openModal(${tools.indexOf(tool)})">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-slate-900">${tool.name}</h3>
+                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 ${getCategoryStyle(tool.category)}">
+                        ${tool.category}
+                    </span>
+                    <p class="text-slate-700 font-medium text-sm mb-2">${tool.purpose}</p>
+                    <p class="text-slate-600 text-xs mb-4 line-clamp-2">${tool.description}</p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-xs text-slate-700 font-medium">${tool.freeTier}</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-orange-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-xs text-slate-600 line-clamp-2">${tool.timeSave}</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-slate-200">
+                        <span class="text-xs text-blue-600 font-bold">Click for full details →</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(index) {
+            const tool = tools[index];
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-8 rounded-t-3xl">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold mb-3">${tool.name}</h2>
+                            <div class="inline-block px-4 py-2 rounded-full text-sm font-semibold bg-white bg-opacity-20">
+                                ${tool.category}
+                            </div>
+                        </div>
+                        <button onclick="closeModal()" class="text-white hover:bg-white hover:bg-opacity-20 rounded-full p-2 transition-all">
+                            <span class="text-3xl leading-none">×</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-8 space-y-6 max-h-[60vh] overflow-y-auto">
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-900 mb-3">Purpose & Description</h3>
+                        <p class="text-slate-700 font-medium mb-2">${tool.purpose}</p>
+                        <p class="text-slate-600">${tool.description}</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-900 mb-3">Key Benefits</h3>
+                        <ul class="grid md:grid-cols-2 gap-3">
+                            ${tool.benefits.map(b => `
+                                <li class="flex items-start gap-3 bg-slate-50 p-3 rounded-lg">
+                                    <div class="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0"></div>
+                                    <span class="text-slate-700 text-sm">${b}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="bg-green-50 p-4 rounded-xl border border-green-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Free Tier</h4>
+                                <p class="text-slate-700 text-sm">${tool.freeTier}</p>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-xl border border-orange-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Time Savings</h4>
+                                <p class="text-slate-700 text-sm">${tool.timeSave}</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Languages</h4>
+                                <p class="text-slate-700 text-sm">${tool.languages}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Best For</h4>
+                                <p class="text-slate-700 text-sm">${tool.bestFor}</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Sign-Up Steps</h4>
+                                <p class="text-slate-700 text-sm">${tool.signUp}</p>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200">
+                                <h4 class="font-bold text-slate-900 mb-2">Learning Resources</h4>
+                                <p class="text-slate-700 text-sm">${tool.tutorial}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${tool.note ? `
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg">
+                            <p class="text-amber-900 text-sm font-medium">⚠️ Note: ${tool.note}</p>
+                        </div>
+                    ` : ''}
+                    
+                    <a href="${tool.url}" target="_blank" 
+                       class="block w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-center py-4 rounded-xl font-bold transition-all shadow-lg hover:shadow-xl text-lg">
+                        Visit ${tool.name} →
+                    </a>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterTools);
+        document.getElementById('categoryFilter').addEventListener('change', filterTools);
+        
+        renderTools();
+    </script>
+
+</body>
+</html>
