@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Tools Guide 2025 (Offline v6)</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --muted2:#64748b;
+      --brand:#2563eb; --brand2:#4f46e5; --border:#e2e8f0; --chip:#eef2ff; --chipText:#3730a3;
+      --shadow:0 6px 16px rgba(2,6,23,0.06);
+    }
+    .dark{
+      --bg:#0b1220; --card:#0f172a; --text:#e5e7eb; --muted:#94a3b8; --muted2:#9aa6b2;
+      --brand:#60a5fa; --brand2:#a78bfa; --border:#243244; --chip:#172032; --chipText:#c7d2fe;
+      --shadow:0 6px 16px rgba(0,0,0,0.5);
+    }
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Noto Sans',sans-serif;background:linear-gradient(135deg,var(--bg),#eef2ff10);margin:0;color:var(--text);}
+    .container{max-width:1200px;margin:0 auto;padding:24px;}
+    h1{font-size:40px;margin:0 0 8px 0;}
+    .sub{color:var(--muted);font-size:18px;margin:0 0 4px 0;}
+    .tip{color:var(--muted2);font-size:12px;margin:0 0 16px 0;}
+    .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);}
+    .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .input,.select{flex:1;min-width:260px;padding:12px 14px;border:2px solid var(--border);background:transparent;color:var(--text);border-radius:10px;font-size:14px;outline:0}
+    .toggle{padding:10px 14px;border:2px solid var(--border);border-radius:10px;background:transparent;color:var(--text);cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease,border-left-color .15s ease;box-shadow:var(--shadow);border-left:4px solid transparent}
+    .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(2,6,23,0.15);border-left-color:var(--brand)}
+    .card h3{margin:0 0 6px 0;font-size:18px}
+    .chip{display:inline-block;background:var(--chip);color:var(--chipText);padding:4px 8px;border-radius:999px;font-size:12px;margin-bottom:6px}
+    .muted{color:var(--muted2);font-size:12px}
+    .small{font-size:12px;color:var(--muted)}
+    .divider{height:1px;background:var(--border);margin-top:12px}
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px;z-index:1000}
+    .modal.open{display:flex}
+    .modal-body{background:var(--card);max-width:960px;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid var(--border)}
+    .modal-hero{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;padding:20px}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:10px 16px;border-bottom:1px solid var(--border)}
+    .tab{border:none;background:transparent;padding:8px 10px;font-weight:600;color:var(--muted2);cursor:pointer;border-bottom:3px solid transparent}
+    .tab.active{color:var(--brand);border-bottom-color:var(--brand)}
+    .panel-body{padding:16px;max-height:65vh;overflow:auto}
+    .section{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
+    .section h4{margin:0 0 8px 0}
+    .btn{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;border:none;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+    .links a{display:block;font-size:14px;margin:6px 0;color:var(--brand);text-decoration:underline}
+    .error{display:none;margin-top:8px;padding:10px;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3;border-radius:10px;font-size:12px;white-space:pre-wrap}
+    .cap-item{margin:8px 0;padding:10px;border:1px dashed var(--border);border-radius:10px;background:#00000006}
+    .cap-item b{display:block;margin-bottom:6px}
+    .desc p{margin:8px 0;}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Tools Guide 2025</h1>
+    <p class="sub">Click any card to open details. Everything works offline.</p>
+    <p class="tip">New in v6: Dark Mode, Copy buttons, CSV export.</p>
+    <div class="panel">
+      <div class="controls">
+        <input id="searchInput" class="input" placeholder="Search tools..."/>
+        <select id="categoryFilter" class="select">
+          <option>All</option>
+          <option>Video & Avatar</option>
+          <option>Data & Analytics</option>
+          <option>Research</option>
+          <option>Presentations</option>
+          <option>Design</option>
+          <option>Writing</option>
+          <option>Audio</option>
+          <option>Diagrams</option>
+          <option>General AI</option>
+        </select>
+        <button id="themeBtn" class="toggle" title="Toggle Dark Mode">🌙 Dark</button>
+        <button id="csvBtn" class="toggle" title="Export tools CSV">⬇️ Export CSV</button>
+      </div>
+      <div id="resultCount" class="small" style="margin-top:8px"></div>
+    </div>
+    <div id="toolsGrid" class="grid"></div>
+    <pre id="errorBox" class="error"></pre>
+  </div>
+
+  <div id="modal" class="modal" onclick="closeModal()">
+    <div class="modal-body" onclick="event.stopPropagation()">
+      <div id="modalHero" class="modal-hero">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <div id="modalTitle" style="font-size:26px;font-weight:800;margin-bottom:4px"></div>
+            <div id="modalCategory" style="font-size:12px;background:rgba(255,255,255,.2);display:inline-block;padding:4px 8px;border-radius:999px"></div>
+          </div>
+          <button onclick="closeModal()" style="background:transparent;border:none;color:#fff;font-size:28px;cursor:pointer">×</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="panel-body" id="tabPanel"></div>
+      <div style="padding:0 16px 16px">
+        <div class="actions">
+          <button id="copyDesc" class="btn" title="Copy Description">Copy Description</button>
+          <button id="copyCaps" class="btn" title="Copy Capabilities">Copy Capabilities</button>
+          <a id="cta" href="#" target="_blank" class="btn">Visit →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      try{
+        // Theme
+        const root = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if(savedTheme==='dark'){ root.classList.add('dark'); }
+        const themeBtn = document.getElementById('themeBtn');
+        function updateThemeBtn(){
+          const isDark = root.classList.contains('dark');
+          themeBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+        }
+        updateThemeBtn();
+        themeBtn.addEventListener('click', ()=>{
+          root.classList.toggle('dark');
+          localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+          updateThemeBtn();
+        });
+
+        // Data
+        const tools = [{"name": "Runway", "category": "Video & Avatar", "purpose": "AI video generation & editing platform", "short": "All‑in‑one suite to create and edit videos, images, and audio with AI. Generate video clips from text prompts.", "descriptionLines": ["Runway provides text‑to‑video and image‑to‑video generation for short creative clips.", "Users control motion, framing, and style, allowing cinematic or animated outputs without filming.", "A browser‑based timeline lets you trim, caption, add music, and combine multiple AI shots.", "Masking and tracking tools remove unwanted objects or replace backgrounds in moving scenes.", "Exports are optimized for social formats (9:16, 1:1, 16:9) and common frame rates.", "Marketing teams use it to prototype ad concepts before committing to studio shoots.", "Designers create mood reels and hero banners by animating still images with parallax.", "Educators assemble short instructional videos from prompts and voiceovers.", "Teams collaborate by duplicating projects and iterating on prompts and edits.", "Output quality depends on prompt clarity and iteration; complex scenes may require multiple passes."], "capabilityDetails": [{"title": "Text-to-video generation", "detail": "Turn a simple 1–2 sentence prompt into a 4–10s clip using Gen models. Control camera motion, subject, and style. Example: '360 pan over a city skyline at golden hour.'"}, {"title": "Object & background cleanup", "detail": "Mask people/objects and stabilize footage with tracking so edits stick to moving subjects. Example: remove a stray mic from a training video."}, {"title": "Style & motion control", "detail": "Apply presets like cinematic/animation; tweak motion intensity. Example: turn a product photo into a looping hero clip."}], "freeTier": "Free with generation credits", "url": "https://runwayml.com", "links": {"pricing": "https://runwayml.com/pricing", "security": "https://runwayml.com/security", "docs": "https://learn.runwayml.com/"}}, {"name": "HeyGen", "category": "Video & Avatar", "purpose": "AI avatar video generator", "short": "Turn scripts into presenter‑led videos with photoreal avatars speaking your content. No filming required.", "descriptionLines": ["HeyGen converts written scripts into talking‑head videos using stock or custom avatars.", "Lip‑sync and facial movements align with the generated voice for natural delivery.", "The same script can be produced in 140+ languages and accents for localization.", "Brands create a single authorized avatar to standardize leadership messages.", "Slides, screen recordings, and logos can be composed behind or beside the avatar.", "Subtitles are generated automatically and can be exported as SRT/VTT files.", "HR teams use it for onboarding modules and policy updates shared via LMS.", "Sales teams produce personalized product explainers without booking cameras.", "Compliance teams maintain consistent messaging by updating only the text.", "Quality depends on avatar selection and script clarity."], "capabilityDetails": [{"title": "Avatar presenter", "detail": "Choose a stock or custom avatar to read your script with synced lip movement. Example: policy update delivered by a consistent presenter."}], "freeTier": "60 seconds free video credit", "url": "https://heygen.com", "links": {"pricing": "https://www.heygen.com/pricing", "security": "https://www.heygen.com/trust-center", "docs": "https://help.heygen.com/en/"}}, {"name": "Google Looker Studio", "category": "Data & Analytics", "purpose": "Interactive dashboard & report builder", "short": "Cloud tool to turn data into visual reports. Connect multiple sources and create interactive charts by drag‑and‑drop.", "descriptionLines": ["Looker Studio connects to Google and third‑party sources including Sheets, BigQuery, GA4, CSV, and connectors.", "Reports update as sources refresh, avoiding manual copy‑paste workflows.", "Editors add filters and date pickers so viewers can self‑serve their questions.", "Calculated fields enable KPIs such as CPA or margin without altering upstream data.", "Themes and layout controls keep fonts, colors, and logos consistent across pages.", "Business teams publish dashboards as links, embeddable frames, or PDFs for email.", "Marketing groups track campaigns daily by blending GA4 with Ads or CRM exports.", "Sales operations build regional scorecards with drill‑downs by rep or product.", "Access is permissioned by user or link to keep sensitive data limited.", "Performance depends on source query complexity and connector limits."], "capabilityDetails": [{"title": "Live connectors", "detail": "Hook up Sheets, BigQuery, GA4, CSVs, and more; data refreshes automatically."}], "freeTier": "Completely free", "url": "https://lookerstudio.google.com", "links": {"docs": "https://support.google.com/looker-studio/?hl=en"}}, {"name": "Julius AI", "category": "Data & Analytics", "purpose": "Conversational data analyst", "short": "Ask questions about your data in plain English. Upload Excel/CSV and get answers with auto‑generated charts.", "descriptionLines": ["Julius accepts spreadsheets and answers questions using natural‑language prompts.", "Auto‑charting selects appropriate visuals and labels based on the query intent.", "Follow‑up questions refine sorting, filtering, or groupings without rewriting formulas.", "The tool highlights data issues such as missing values or types and suggests fixes.", "Analysts share a notebook‑style thread of questions and outputs for review.", "Sales teams explore pipeline or revenue by region without building new reports.", "Operations teams check inventory anomalies using quick aggregations.", "Exports let users move results to slides or download tables for Excel.", "Workspace privacy keeps uploaded files scoped to authorized users.", "Accuracy improves when column names are clean and units are consistent."], "capabilityDetails": [{"title": "Natural language queries", "detail": "Ask, 'What are Q1 sales by region?' and get a chart or table instantly."}], "freeTier": "15 queries/month free", "url": "https://julius.ai", "links": {"pricing": "https://www.julius.ai/pricing", "docs": "https://docs.julius.ai/"}}, {"name": "Perplexity AI", "category": "Research", "purpose": "AI search with cited sources", "short": "AI chatbot + real‑time web search with citations for verification.", "descriptionLines": ["Perplexity synthesizes multiple web sources and cites them inline for verification.", "It supports follow‑up questions to focus the scope or adjust the depth of coverage.", "Users can restrict results to a site or a document set for targeted answers.", "Collections save threads for later review and collaboration with teammates.", "Researchers use it to map a topic quickly before deep‑diving into primary sources.", "Product managers track competitor news and new feature announcements.", "Students gather background with citations that can be added to essays.", "Results can be exported or copy‑pasted with links preserved.", "Freshness depends on web crawl and source availability; paywalled pages may be limited.", "Always check cited pages to confirm context and date."], "capabilityDetails": [{"title": "Cited answers", "detail": "Responses show inline citations you can open to verify claims."}], "freeTier": "Unlimited free searches", "url": "https://www.perplexity.ai", "links": {"pricing": "https://www.perplexity.ai/pro", "docs": "https://docs.perplexity.ai/"}}, {"name": "NotebookLM", "category": "Research", "purpose": "AI research assistant for documents", "short": "Upload documents and ask questions; answers include citations to exact passages.", "descriptionLines": ["NotebookLM builds a notebook around your uploaded sources such as PDFs, Docs, and transcripts.", "Answers include citations that deep‑link to the original passage for verification.", "Users generate summaries, outlines, and FAQs to accelerate reading heavy work.", "Audio briefings turn highlights into a short listenable overview.", "Legal and policy teams compare clauses across long documents efficiently.", "Customer‑facing teams create playbooks by ingesting product and policy docs.", "Academic users organize reading lists and ask clarifying questions across papers.", "Sharing options allow read‑only or collaborative notebooks with colleagues.", "The system restricts responses to your sources, reducing hallucinations.", "Quality improves when PDFs are text‑based and not image‑only scans."], "capabilityDetails": [{"title": "Grounded Q&A", "detail": "Answers cite the exact passage and doc for verification."}], "freeTier": "Free with Google account", "url": "https://notebooklm.google.com", "links": {"docs": "https://support.google.com/notebooklm/"}}, {"name": "Graphy", "category": "Data & Analytics", "purpose": "AI data visualization & storytelling", "short": "Turn raw data into charts with AI insights and narratives.", "descriptionLines": ["Graphy recommends chart types based on field types and distributions.", "Annotated insights call out spikes or trends to speed up interpretation.", "A story builder arranges visuals with explanatory text for presentations.", "Brand presets ensure color and typography match corporate guidelines.", "Teams publish share links or export images and PDFs for decks.", "Executives rely on short, annotated stories for fast decision reviews.", "Analysts reduce time spent tuning axis, labels, and legends.", "Dashboards can be updated and redistributed as source data changes.", "Works well alongside spreadsheet‑based data prep flows.", "Best results come from tidy datasets with clear headers."], "capabilityDetails": [{"title": "Chart suggestions", "detail": "Upload CSV and get recommended visuals automatically."}], "freeTier": "5 graphs free with watermark", "url": "https://graphy.app", "links": {"pricing": "https://graphy.app/pricing", "docs": "https://help.graphy.app/hc/en-us"}}, {"name": "Flourish", "category": "Data & Analytics", "purpose": "Interactive charts & data stories", "short": "Templates for interactive visuals (bar‑race, maps, Sankey). Publish or embed without coding.", "descriptionLines": ["Flourish offers a gallery of interactive templates that work on desktop and mobile.", "Data binders map your columns to roles such as category, value, or date.", "Stories chain several visuals with narrative text to guide readers.", "Media organizations embed Flourish charts in articles and live blogs.", "Responsive behavior preserves tooltips and interaction across devices.", "Teams maintain shared themes to keep typography and colors consistent.", "Public visualizations are free and discoverable in the community gallery.", "Export options include HTML embeds and image downloads for slideware.", "Works best when datasets are tidy and not excessively large.", "Performance of complex maps may vary with browser and device."], "capabilityDetails": [{"title": "Template gallery", "detail": "Pick from dozens of interactive templates without code."}], "freeTier": "Unlimited public visualizations", "url": "https://flourish.studio", "links": {"pricing": "https://flourish.studio/pricing/", "docs": "https://helpcenter.flourish.studio/"}}, {"name": "Gamma AI", "category": "Presentations", "purpose": "AI presentation creator", "short": "Generate presentations, docs, or web pages from prompts.", "descriptionLines": ["Gamma turns a short topic or outline into a full deck with headings and illustrations.", "Themes and brand color controls keep typography and layout consistent.", "Content can be rewritten or expanded inline using AI commands.", "The presentation format is web‑like, with cards that can link and reveal details.", "Product teams produce project kickoffs and updates without starting from scratch.", "Sales teams prepare proposals that can be shared as links or PDFs.", "Co‑editing allows multiple stakeholders to comment and revise in real time.", "Exports to standard formats support email or LMS distribution.", "Results improve when prompts include audience, goal, and tone.", "Complex brand guidelines may require manual polish after generation."], "capabilityDetails": [{"title": "Prompt‑to‑deck", "detail": "Describe your topic and get a multi‑page deck with visuals."}], "freeTier": "~400 credits (several decks)", "url": "https://gamma.app", "links": {"pricing": "https://gamma.app/pricing", "docs": "https://docs.gamma.app/"}}, {"name": "Canva Magic Studio", "category": "Design", "purpose": "AI design suite in Canva", "short": "AI tools for design, writing, and image editing across Canva.", "descriptionLines": ["Canva’s Magic tools generate templates and content across many formats.", "Magic Design proposes layouts and assets from a short prompt or brand kit.", "Magic Write drafts captions, ad copy, or headlines with tone control.", "Magic Edit/Erase removes or replaces objects in photos with minimal effort.", "Translate localizes text layers into 100+ languages while preserving layout.", "Marketing teams produce campaign assets and resize them for multiple channels.", "Teachers design handouts and slides quickly with consistent style.", "Non‑designers export print‑ready or web‑optimized files with correct specs.", "Brand controls limit fonts, logos, and colors to approved assets.", "Outputs may still require review for factual content and trademarks."], "capabilityDetails": [{"title": "Magic Design", "detail": "Enter a prompt and get ready‑to‑edit templates for many formats."}], "freeTier": "Free Canva account (usage limits)", "url": "https://www.canva.com", "links": {"pricing": "https://www.canva.com/pricing/", "docs": "https://www.canva.com/help/"}}, {"name": "Rytr", "category": "Writing", "purpose": "AI writing assistant", "short": "Templates for emails, ads, blogs, and more. Choose tone and generate drafts.", "descriptionLines": ["Rytr guides users through structured prompts for common copy tasks.", "Tone and creativity controls balance persuasion against factual clarity.", "Rewrite features shorten, expand, or rephrase existing paragraphs.", "Multiple variations enable A/B testing of subject lines and CTAs.", "E‑commerce teams generate product descriptions in many languages.", "Recruiters draft job posts and outreach emails more consistently.", "SMBs produce routine blog intros and social captions in batches.", "Exports fit typical CMS or design tools without reformatting.", "Results improve with brand voice instructions and examples.", "Human review is recommended for accuracy and compliance."], "capabilityDetails": [{"title": "Template library", "detail": "Pick use‑cases to get structured prompts and outputs."}], "freeTier": "10K characters/month", "url": "https://rytr.me", "links": {"pricing": "https://rytr.me/pricing", "docs": "https://help.rytr.me/"}}, {"name": "ElevenLabs", "category": "Audio", "purpose": "AI voice generation", "short": "Realistic text‑to‑speech with cloning. Useful for training, voiceovers, and localization.", "descriptionLines": ["ElevenLabs converts scripts to natural‑sounding speech with prosody control.", "Voice cloning builds an authorized brand voice from recorded samples.", "Emotion and stability parameters adjust energy and pacing of delivery.", "Audio can be rendered in 20+ languages with similar timbre.", "E‑learning teams update narration without re‑booking a studio.", "Marketing teams produce voiceovers for explainers and promos quickly.", "Audiobook creators use consistent voices across long‑form projects.", "Exports integrate with standard editors and LMS platforms.", "Pronunciation dictionaries help with product names and jargon.", "Rights and consent should be managed carefully for cloned voices."], "capabilityDetails": [{"title": "High‑fidelity TTS", "detail": "Convert scripts to natural speech with pauses and prosody."}], "freeTier": "~5 min audio/month", "url": "https://elevenlabs.io", "links": {"pricing": "https://elevenlabs.io/pricing", "docs": "https://elevenlabs.io/docs"}}, {"name": "Napkin AI", "category": "Diagrams", "purpose": "Text-to-diagram generator", "short": "Convert structured text into flowcharts, org charts, mind maps, and timelines.", "descriptionLines": ["Napkin converts structured text into diagrams without manual drawing.", "Users switch between flowchart, org chart, mind map, and timeline views.", "Editing the text updates the visual instantly for rapid iteration.", "Export options include PNG, SVG, PPT, and PDF for slides and docs.", "Product managers outline sprint workflows and share for review.", "HR teams maintain organizational charts from a single text source.", "Consultants build process maps during workshops in real time.", "Shared links allow comments and multi‑stakeholder updates.", "Clean, short lines of text generate the clearest outputs.", "Complex shapes and custom icons may require post‑editing."], "capabilityDetails": [{"title": "Text → diagram", "detail": "Write structured text and get a flowchart instantly."}], "freeTier": "500 credits/week + 30-day trial", "url": "https://napkin.one", "links": {"pricing": "https://napkin.one/pricing", "docs": "https://help.napkin.one/"}}, {"name": "ChatGPT", "category": "General AI", "purpose": "General conversational AI", "short": "Writing, coding, brainstorming, and Q&A with conversational context.", "descriptionLines": ["ChatGPT drafts emails, reports, and summaries from bullet points and examples.", "It explains and generates code, adds comments, and can outline unit tests.", "The model condenses long text and extracts action items and deadlines.", "Multilingual support enables translation and tone adaptation for audiences.", "Reusable prompts and instructions help maintain a consistent brand voice.", "Teams role‑play customer scenarios to train agents or test scripts.", "Project leads turn meeting notes into follow‑up tasks and checklists.", "Best results come from specific prompts with audience and constraints.", "Outputs may contain mistakes and should be verified before use.", "Sensitive data should be handled carefully according to policy."], "capabilityDetails": [{"title": "Structured drafting", "detail": "Turn notes into polished drafts with tone control."}], "freeTier": "GPT-3.5 unlimited", "url": "https://chat.openai.com", "links": {"docs": "https://help.openai.com/"}}, {"name": "Claude AI", "category": "General AI", "purpose": "AI with long-document handling", "short": "Processes very long documents and provides careful, well‑structured answers.", "descriptionLines": ["Claude accepts long prompts that combine multiple documents and questions.", "It emphasizes safe, coherent explanations with evidence and structure.", "Users summarize large reports into concise briefs with references.", "Researchers compare policy or contract sections across long files.", "Tabular outputs and checklists can be requested for clarity.", "Legal teams review risks by asking targeted clause questions.", "Writers generate outlines and refine drafts for complex topics.", "The model avoids sensitive outputs and encourages careful wording.", "Verification is still required for numerical and legal details.", "Best performance comes from clear instructions and relevant excerpts."], "capabilityDetails": [{"title": "Long‑context Q&A", "detail": "Paste long docs and ask multi‑step questions with evidence."}], "freeTier": "Generous free (resets every 8 hours)", "url": "https://claude.ai", "links": {"docs": "https://docs.anthropic.com/claude"}}, {"name": "Google Gemini", "category": "General AI", "purpose": "Multimodal AI in Google ecosystem", "short": "Real‑time web search with citations, image input, and Workspace integration.", "descriptionLines": ["Gemini retrieves recent information and shows linked sources for transparency.", "Image understanding supports Q&A about photos, charts, and screenshots.", "Docs and Gmail integrations draft text in‑context and suggest edits.", "Sheets features explain formulas and assist with data cleanup.", "The browser extension summarizes pages and accepts follow‑up prompts.", "Travel planners and researchers combine web results with instructions.", "Corporate users benefit from familiar Google sign‑in and sharing settings.", "Responses can be copied into documents with the sources preserved.", "Freshness and quality depend on what the web provides at query time.", "Sensitive or proprietary data should be handled according to policy."], "capabilityDetails": [{"title": "Grounded search", "detail": "Pulls in fresh results with source links for verification."}], "freeTier": "Free via Bard", "url": "https://bard.google.com", "links": {"docs": "https://support.google.com/gemini/"}}];
+
+        const grid = document.getElementById('toolsGrid');
+        const count = document.getElementById('resultCount');
+        let filtered = tools.slice();
+
+        function render(){
+          count.textContent = `Showing ${filtered.length} of ${tools.length} tools`;
+          grid.innerHTML = filtered.map(t => `
+            <div class="card" onclick="openModal('${t.name.replace(/'/g,"&#39;")}')">
+              <h3>${t.name}</h3>
+              <div class="chip">${t.category}</div>
+              <div class="muted" style="margin:6px 0">${t.purpose}</div>
+              <div class="small">${t.short}</div>
+              <div class="divider"></div>
+              <div class="small" style="margin-top:8px"><b>Free tier:</b> ${t.freeTier||''}</div>
+            </div>`).join('');
+        }
+        render();
+
+        document.getElementById('searchInput').addEventListener('input', e => {
+          const q = e.target.value.toLowerCase();
+          const cat = document.getElementById('categoryFilter').value;
+          filtered = tools.filter(t => {
+            const text = (t.name + ' ' + t.purpose + ' ' + (t.short||'')).toLowerCase();
+            const matchText = text.includes(q);
+            const matchCat = (cat==='All') || (t.category===cat);
+            return matchText && matchCat;
+          });
+          render();
+        });
+        document.getElementById('categoryFilter').addEventListener('change', e => {
+          const q = document.getElementById('searchInput').value.toLowerCase();
+          const cat = e.target.value;
+          filtered = tools.filter(t => {
+            const text = (t.name + ' ' + t.purpose + ' ' + (t.short||'')).toLowerCase();
+            const matchText = text.includes(q);
+            const matchCat = (cat==='All') || (t.category===cat);
+            return matchText && matchCat;
+          });
+          render();
+        });
+
+        window.openModal = function(toolName){
+          const t = tools.find(x => x.name===toolName);
+          if(!t) return;
+          document.getElementById('modalTitle').textContent = t.name;
+          document.getElementById('modalCategory').textContent = t.category;
+          document.getElementById('cta').href = t.url;
+
+          const tabs = ["Overview","Capabilities","Pricing","Limits & Privacy","Integrations","Use Cases","Tutorials & Docs"];
+          const tabsEl = document.getElementById('tabs');
+          tabsEl.innerHTML = tabs.map((lbl,i)=>`<button class="tab ${i===0?'active':''}" onclick="switchTab(${i})">${lbl}</button>`).join('');
+
+          const sections = (title, html) => `<div class="section"><h4>${title}</h4>${html}</div>`;
+          const list = (arr)=> `<ul style="margin:0 0 0 18px;padding:0">${(arr||[]).map(x=>`<li style="margin:4px 0">${x}</li>`).join('')}</ul>`;
+          const capList = (arr)=> (arr||[]).map(x=>`<div class="cap-item"><b>${x.title}</b>${x.detail}</div>`).join('');
+
+          const overview = `
+            ${sections('Purpose', `<div>${t.purpose}</div>`)}
+            ${sections('Description', `<div class="desc">${(t.descriptionLines||[]).map(line=>`<p>${line}</p>`).join('')}</div>`)}
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">
+              ${sections('Free Tier', `<div>${t.freeTier||'See official site for details'}</div>`)}
+              ${sections('Languages', `<div>${t.languages||'—'}</div>`)}
+              ${sections('Collaboration', `<div>${t.collab||'—'}</div>`)}
+            </div>
+            ${sections('Time Savings', `<div>${t.timeSave||''}</div>`)}
+            ${sections('Best For', `<div>${t.bestFor||''}</div>`)}
+            ${sections('Key Benefits', list(t.benefits||[]))}
+            ${sections('Sign-up Steps', `<div>${t.signUp||''}</div>`)}
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">
+              ${sections('Quick Links', `
+                <div class="links">
+                  <a href="${t.url}" target="_blank">Official site ↗</a>
+                  <a href="${t.links && t.links.pricing ? t.links.pricing : ('https://www.google.com/search?q='+encodeURIComponent(t.name+' pricing'))}" target="_blank">Pricing ↗</a>
+                  <a href="${t.links && t.links.security ? t.links.security : ('https://www.google.com/search?q='+encodeURIComponent(t.name+' security privacy'))}" target="_blank">Security & Privacy ↗</a>
+                  <a href="${t.links && t.links.docs ? t.links.docs : ('https://www.google.com/search?q='+encodeURIComponent(t.name+' docs help center'))}" target="_blank">Docs / Help Center ↗</a>
+                </div>`)}
+              ${sections('Copy a One-Pager', `
+                <textarea id="copybox" style="width:100%;height:140px;border:1px solid var(--border);border-radius:8px;padding:8px">
+${'${t.name}'} — Quick Brief
+Purpose: ${'${t.purpose}'}
+Best for: ${'${t.bestFor||""}'}
+Free tier: ${'${t.freeTier||""}'}
+Languages: ${'${t.languages||""}'}
+Key benefits: ${'${(t.benefits||[]).join(\'; \')}'}
+Signup: ${'${t.signUp||""}'}
+Link: ${'${t.url}'}
+                </textarea>
+                <button onclick="copyBrief()" class="btn" style="margin-top:6px">Copy to clipboard</button>
+              `)}
+            </div>
+          `;
+
+          const capabilities = sections("Capabilities (expanded)", capList(t.capabilityDetails||[]));
+          const pricing = sections("Pricing / Free Tier", `<div>Free Tier: <b>${t.freeTier||'See site'}</b><br/><span class="small">For latest tiers/limits, open the Pricing link.</span></div>`);
+          const limits = sections("Limits & Privacy", `<div>Please verify retention, encryption, and compliance on the official Security/Privacy pages.</div>`);
+          const integrations = sections("Integrations (general)", `<div>See Docs/Help Center for connectors, SSO, and APIs.</div>`);
+          const usecases = sections("Example Use Cases", list([`First 10 minutes: ${t.name} quick win (create a sample and export/share)`, "Team workflow: review, comment, iterate", "Reporting: export link/embed into slides or dashboards", "Localization: use language options for regional variants"]));
+          const docs = sections("Tutorials & Docs", `<div>${t.tutorial||'See official docs'}<br/><span class="small">Open Docs/Help Center for authoritative material.</span></div>`);
+
+          window._tabContent = [overview, capabilities, pricing, limits, integrations, usecases, docs];
+          document.getElementById('tabPanel').innerHTML = window._tabContent[0];
+
+          // Copy buttons
+          document.getElementById('copyDesc').onclick = ()=>{
+            const text = (t.descriptionLines||[]).join('\\n');
+            navigator.clipboard.writeText(text);
+          };
+          document.getElementById('copyCaps').onclick = ()=>{
+            const text = (t.capabilityDetails||[]).map(c=>`${c.title}: ${c.detail}`).join('\\n\\n');
+            navigator.clipboard.writeText(text);
+          };
+
+          document.getElementById('modal').classList.add('open');
+        };
+
+        window.switchTab = function(i){
+          const tabsEl = document.getElementById('tabs');
+          Array.from(tabsEl.children).forEach((b,idx)=>{
+            b.classList.toggle('active', idx===i);
+          });
+          document.getElementById('tabPanel').innerHTML = window._tabContent[i];
+        };
+
+        window.copyBrief = function(){
+          const el = document.getElementById('copybox');
+          el.select();
+          document.execCommand('copy');
+        };
+
+        window.closeModal = function(){
+          document.getElementById('modal').classList.remove('open');
+        };
+
+        // CSV Export (client-side)
+        document.getElementById('csvBtn').addEventListener('click', ()=>{
+          const header = ['Name','Category','Free Tier','Official URL'];
+          const rows = tools.map(t=>[t.name, t.category, t.freeTier||'', t.url||'']);
+          const csv = [header, ...rows].map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\\n');
+          const blob = new Blob([csv], {type:'text/csv'});
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'ai-tools-data.csv';
+          a.click();
+          setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+        });
+      }catch(e){
+        const box = document.getElementById('errorBox');
+        box.style.display='block';
+        box.textContent = 'Error: ' + (e && e.stack ? e.stack : String(e));
+      }
+    })();
+  </script>
+</body>
+</html>
